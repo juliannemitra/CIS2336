@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a Room | UH Sugar Land Student Center</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/booking.js" defer></script>
+</head>
+<body>
+<header class="site" id="site-header"></header>
+<main>
+<h1>Book a room</h1>
+<p class="lead">Fill in the details below. All fields except purpose are required.</p>
+<form id="booking-form" novalidate>
+  <div class="field">
+    <label for="name">Full name</label>
+    <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+    <p class="error" id="name-error" role="alert"></p>
+  </div>
+  <div class="field">
+    <label for="email">UH email <span class="hint">(@uh.edu or @cougarnet.uh.edu)</span></label>
+    <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+    <p class="error" id="email-error" role="alert"></p>
+  </div>
+  <div class="field">
+    <label for="roomId">Room</label>
+    <select id="roomId" name="roomId" required aria-describedby="roomId-error"><option value="">Loading rooms…</option></select>
+    <p class="error" id="roomId-error" role="alert"></p>
+  </div>
+  <div class="field">
+    <label for="date">Date</label>
+    <input id="date" name="date" type="date" required aria-describedby="date-error">
+    <p class="error" id="date-error" role="alert"></p>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label for="start">Start time</label>
+      <input id="start" name="start" type="time" min="08:00" max="22:00" required aria-describedby="start-error">
+      <p class="error" id="start-error" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="end">End time</label>
+      <input id="end" name="end" type="time" min="08:00" max="22:00" required aria-describedby="end-error">
+      <p class="error" id="end-error" role="alert"></p>
+    </div>
+  </div>
+  <div class="field">
+    <label for="attendees">Number of attendees</label>
+    <input id="attendees" name="attendees" type="number" min="1" max="40" required aria-describedby="attendees-error">
+    <p class="error" id="attendees-error" role="alert"></p>
+  </div>
+  <div class="field">
+    <label for="purpose">Purpose <span class="hint">(optional)</span></label>
+    <textarea id="purpose" name="purpose" rows="3" maxlength="200"></textarea>
+  </div>
+  <button class="btn" type="submit">Book room</button>
+</form>
+<div id="result" role="status" hidden></div>
+
+<h2>Current bookings</h2>
+<table>
+  <thead><tr><th>Room</th><th>Date</th><th>Time</th></tr></thead>
+  <tbody id="bookings-body"><tr><td colspan="3">Loading…</td></tr></tbody>
+</table>
+</main>
+<footer>&copy; <span id="year"></span> University of Houston Sugar Land Student Center</footer>
+</body>
+</html>
